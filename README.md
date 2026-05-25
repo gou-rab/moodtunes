@@ -33,7 +33,7 @@ A Flask web application that uses **Groq AI Vision** to detect your facial emoti
 | 😢 Sad | Adele, Passenger, Coldplay | রাত বিরাতে, সেই তুমি |
 | 😠 Angry | Linkin Park, Imagine Dragons | অনিকেত প্রান্তর, বসে আছি |
 | 😌 Calm | Marconi Union, Coldplay | একলা চলো রে, রবীন্দ্র সংগীত |
-| 😲 Surprised | Imagine Dragons, OneRepublic | শাদা কালো, ফেরারি মন |
+| 😲 Surprised | Imagine Dragons, OneRepublic | সাদা কালো, ফেরারি মন |
 | 😐 Neutral | Lofi Girl Radio, Coldplay | ভুবন মাঝে আমি |
 
 ---
@@ -169,16 +169,10 @@ Pull requests are welcome! For major changes, open an issue first.
 
 ---
 
-## 📄 License
-
-MIT — free to use, modify, and distribute.
-
----
-
 ## 👨‍💻 Author
 
 **Gourab Bhadra** · [github.com/gou-rab](https://github.com/gou-rab)
 
 ---
 
-*Built with ❤️ and Groq AI*
+*Built by Gourab*
