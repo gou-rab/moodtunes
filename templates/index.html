@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MoodTunes — Emotion Based Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+  <div class="gradient-orb orb1"></div>
+  <div class="gradient-orb orb2"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">MoodTunes</span>
+    </div>
+    <p class="tagline">Your face sets the vibe · মুখশ্রীই বলে দেয় মনের ভাষা।"</p>
+  </header>
+
+  <main class="main">
+
+    <!-- STATUS -->
+    <div class="status-bar" id="statusBar" role="status" aria-live="polite">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Ready — capture your face to detect emotion</span>
+    </div>
+
+    <!-- TOP SECTION: Vinyl + Emotion -->
+    <section class="top-section">
+
+      <!-- Vinyl Record -->
+      <div class="vinyl-wrap">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-groove g1"></div>
+          <div class="vinyl-groove g2"></div>
+          <div class="vinyl-groove g3"></div>
+          <div class="vinyl-center">
+            <span class="emotion-emoji" id="emotionEmoji">🎵</span>
+          </div>
+        </div>
+        <div class="vinyl-shadow"></div>
+      </div>
+
+      <!-- Emotion Display -->
+      <div class="emotion-display">
+        <div class="emotion-badge" id="emotionBadge">
+          <span class="emotion-label" id="emotionLabel">DETECTING...</span>
+        </div>
+        <p class="emotion-desc" id="emotionDesc">Point camera at your face and hit detect</p>
+        <div class="emotion-bars">
+          <div class="bar" id="bar1"></div>
+          <div class="bar" id="bar2"></div>
+          <div class="bar" id="bar3"></div>
+          <div class="bar" id="bar4"></div>
+          <div class="bar" id="bar5"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- LANGUAGE TOGGLE -->
+    <div class="lang-section">
+      <span class="lang-label">Music Language</span>
+      <div class="lang-toggle" role="group">
+        <button class="btn-lang active" id="btnEN" onclick="setLang('en')">🇬🇧 English</button>
+        <button class="btn-lang" id="btnBN" onclick="setLang('bn')">🇧🇩 বাংলা</button>
+      </div>
+    </div>
+
+    <!-- MUSIC PLAYER -->
+    <section class="player-section" id="playerSection">
+      <div class="player-card">
+
+        <!-- Song Info -->
+        <div class="song-info">
+          <p class="song-title" id="songTitle">No song playing yet</p>
+          <p class="song-artist" id="songArtist">Detect your emotion to start</p>
+        </div>
+
+        <!-- YouTube Embed -->
+        <div class="yt-wrap" id="ytWrap">
+          <div class="yt-placeholder" id="ytPlaceholder">
+            <span>🎵</span>
+            <p>Music will play here</p>
+          </div>
+          <iframe
+            id="ytPlayer"
+            style="display:none;"
+            src=""
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            title="Music Player"
+          ></iframe>
+          <!-- Bangla fallback -->
+          <div class="bn-fallback" id="bnFallback" style="display:none;">
+            <p class="bn-song-name" id="bnSongName">—</p>
+            <p class="bn-artist-name" id="bnArtistName">—</p>
+            <a class="btn-yt-search" id="btnYTSearch" href="#" target="_blank" rel="noopener">
+              ▶ Play on YouTube
+            </a>
+          </div>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+          <button class="btn-ctrl" id="btnPrev" onclick="prevSong()" title="Previous">⏮ Prev</button>
+          <button class="btn-ctrl btn-next" id="btnNext" onclick="nextSong()" title="Next">Next ⏭</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CAMERA SECTION -->
+    <section class="capture-section">
+      <h2 class="section-title">📷 Capture Your Mood</h2>
+
+      <div class="camera-box">
+        <video id="videoFeed" autoplay playsinline style="display:none;" aria-label="Camera feed"></video>
+        <canvas id="captureCanvas" style="display:none;" aria-hidden="true"></canvas>
+        <img id="previewImg" style="display:none;" alt="Captured face preview"/>
+        <div class="cam-placeholder" id="camPlaceholder">
+          <div class="cam-icon">◎</div>
+          <p>Camera feed appears here</p>
+        </div>
+      </div>
+
+      <div class="capture-controls">
+        <button class="btn-capture cam" id="btnCamera">◎ Camera</button>
+        <button class="btn-capture detect" id="btnDetect" disabled>⚡ Detect Emotion</button>
+        <label class="btn-capture upload" for="fileInput" tabindex="0" role="button">
+          ⊕ Upload Photo
+          <input type="file" id="fileInput" accept="image/*" style="display:none;"/>
+        </label>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="history-section">
+      <h2 class="section-title">⟁ Session History</h2>
+      <div id="historyList" class="history-list">
+        <p class="muted">Detected emotions will appear here.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    MoodTunes · Powered by GOURAB · English & বাংলা Music
+  </footer>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <p class="loader-text">Reading your emotion…</p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
